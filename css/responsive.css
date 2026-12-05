@@ -14,8 +14,8 @@
   .door-layer {
     inset: 15% auto auto 50%; width: min(88%, 28rem); height: 77%; padding: 0;
   }
-  .door-row { display: flex; gap: clamp(.1rem, 1vw, .45rem); }
-  .advent-door { width: clamp(2.45rem, 11vw, 3.15rem); height: clamp(2.65rem, 11.6vw, 3.3rem); font-size: 1.02rem; }
+  .door-row { display: flex; gap: clamp(.55rem, 2.8vw, .9rem); }
+  .advent-door { width: clamp(2.45rem, 10.5vw, 3.15rem); height: clamp(2.4rem, 10.2vw, 3rem); font-size: 1.02rem; }
   .advent-door:hover, .advent-door:focus-visible { transform: translateY(-2px) scale(1.06); }
   .advent-door.is-opening { animation-name: mobile-door-arrival; }
   .calendar-caption { display: none; }
@@ -28,9 +28,12 @@
 @media (max-width: 420px) {
   .calendar-heading-rule { max-width: 21rem; }
   .tagline { max-width: 28ch; margin-inline: auto; line-height: 1.4; }
-  .advent-door { width: clamp(2.35rem, 11vw, 2.8rem); height: clamp(2.5rem, 11.6vw, 3rem); }
+  .advent-door { width: clamp(2.3rem, 10.5vw, 2.7rem); height: clamp(2.35rem, 10.2vw, 2.65rem); }
   .surprise-card { padding-inline: 1rem; }
   .fact-text { font-size: .98rem; }
+}
+@media (max-width: 360px) {
+  .calendar-stage { aspect-ratio: 11 / 16; }
 }
 @keyframes mobile-door-arrival {
   0% { transform: scale(1); }
