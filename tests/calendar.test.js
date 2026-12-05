@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isDoorAvailable } from "../js/calendar.js";
-import { getOpenedDoors, markDoorOpened, resetOpenedDoors } from "../js/storage.js";
+import { getDoorColor, isDoorAvailable } from "../js/calendar.js";
+import { createDoorOrder, getDoorOrder, getOpenedDoors, markDoorOpened, resetOpenedDoors } from "../js/storage.js";
 import { christmasFacts } from "../js/facts.js";
 import { melodies, MusicPlayer } from "../js/music.js";
 import { readFileSync, statSync } from "node:fs";
@@ -96,6 +96,45 @@ test("availability is independent of date and door-opening order", () => {
   }
 });
 
+test("door positions use a complete shuffled order and preserve it across reloads", () => {
+  const shuffled = createDoorOrder(() => 0);
+  assert.equal(shuffled.length, 24);
+  assert.equal(new Set(shuffled).size, 24);
+  assert.deepEqual([...shuffled].sort((a, b) => a - b), Array.from({ length: 24 }, (_, index) => index + 1));
+  assert.notDeepEqual(shuffled, Array.from({ length: 24 }, (_, index) => index + 1));
+
+  const storedOrder = getDoorOrder();
+  assert.deepEqual(getDoorOrder(), storedOrder);
+  assert.equal(new Set(storedOrder).size, 24);
+  assert.deepEqual([...storedOrder].sort((a, b) => a - b), Array.from({ length: 24 }, (_, index) => index + 1));
+});
+
+test("tree door colours alternate across horizontal and diagonal neighbours", () => {
+  const rowSizes = [1, 2, 3, 4, 4, 5, 5];
+  const rows = rowSizes.map((size, rowIndex) =>
+    Array.from({ length: size }, (_, doorIndex) => getDoorColor(rowIndex, doorIndex))
+  );
+  const spacing = 1.1;
+
+  rows.forEach((row, rowIndex) => {
+    for (let doorIndex = 1; doorIndex < row.length; doorIndex += 1) {
+      assert.notEqual(row[doorIndex], row[doorIndex - 1]);
+    }
+
+    if (rowIndex === 0) return;
+    const previous = rows[rowIndex - 1];
+    const previousCentres = previous.map((_, index) => (index - (previous.length - 1) / 2) * spacing);
+    const currentCentres = row.map((_, index) => (index - (row.length - 1) / 2) * spacing);
+    currentCentres.forEach((centre, doorIndex) => {
+      previousCentres.forEach((previousCentre, previousIndex) => {
+        if (Math.abs(centre - previousCentre) < 1) {
+          assert.notEqual(row[doorIndex], previous[previousIndex]);
+        }
+      });
+    });
+  });
+});
+
 test("opened doors persist and may be reopened without removing availability", () => {
   markDoorOpened(24);
   markDoorOpened(3);
@@ -107,9 +146,12 @@ test("opened doors persist and may be reopened without removing availability", (
 
 test("reset clears progress only and leaves all doors available", () => {
   localStorage.setItem("magical-advent-muted-v1", "true");
+  const doorOrder = [...Array(24)].map((_, index) => 24 - index);
+  localStorage.setItem("magical-advent-door-order-v1", JSON.stringify(doorOrder));
   markDoorOpened(8);
   assert.deepEqual([...resetOpenedDoors()], []);
   assert.deepEqual([...getOpenedDoors()], []);
+  assert.deepEqual(getDoorOrder(), doorOrder);
   assert.equal(localStorage.getItem("magical-advent-muted-v1"), "true");
   for (let day = 1; day <= 24; day += 1) assert.equal(isDoorAvailable(day), true);
 });

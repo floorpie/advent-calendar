@@ -1,9 +1,13 @@
 import { christmasFacts } from "./facts.js";
-import { getOpenedDoors, isValidDoor, markDoorOpened } from "./storage.js";
+import { getDoorOrder, getOpenedDoors, isValidDoor, markDoorOpened } from "./storage.js";
 import { celebrateChristmasEve, sparkleAt } from "./animations.js";
 
 export function isDoorAvailable(day) {
   return isValidDoor(day);
+}
+
+export function getDoorColor(rowIndex, doorIndex) {
+  return ["red", "green", "cream"][(rowIndex + doorIndex) % 3];
 }
 
 export class AdventCalendar {
@@ -15,6 +19,7 @@ export class AdventCalendar {
     this.progressLabel = progressLabel;
     this.accessNote = accessNote;
     this.opened = getOpenedDoors();
+    this.doorOrder = getDoorOrder();
     this.selectedDoor = null;
     this.selectedFact = null;
     this.render();
@@ -28,15 +33,16 @@ export class AdventCalendar {
     this.layer.replaceChildren();
     const fragment = document.createDocumentFragment();
     const rowSizes = [1, 2, 3, 4, 4, 5, 5];
-    let nextFact = 0;
-    rowSizes.forEach((rowSize) => {
+    let nextDoor = 0;
+    const factsByDay = new Map(christmasFacts.map((fact) => [fact.day, fact]));
+    rowSizes.forEach((rowSize, rowIndex) => {
       const row = document.createElement("div");
       row.className = "door-row";
       for (let index = 0; index < rowSize; index += 1) {
-        const fact = christmasFacts[nextFact++];
+        const fact = factsByDay.get(this.doorOrder[nextDoor++]);
         const door = document.createElement("button");
         door.type = "button";
-        door.className = `advent-door pocket-${fact.day % 3 === 0 ? "green" : fact.day % 3 === 1 ? "red" : "cream"}`;
+        door.className = `advent-door pocket-${getDoorColor(rowIndex, index)}`;
         door.dataset.day = String(fact.day);
         door.textContent = String(fact.day);
         door.setAttribute("aria-label", `Open door ${fact.day}: ${fact.title}`);

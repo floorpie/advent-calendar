@@ -6,6 +6,7 @@ A standalone illustrated Christmas advent calendar with 24 numbered doors on a d
 
 - An original inline SVG calendar card with an antique-gold frame, evergreen garland, holly, berries and festive stars.
 - Twenty-four numbered doors with child-friendly Christmas facts and a different locally hosted recording of a traditional Christmas carol behind each door.
+- Door numbers are shuffled into the tree-shaped rows on first visit, then the arrangement is saved in the browser so doors stay in the same places after refresh.
 - The special Door 24 greeting, extra glow and golden-sparkle celebration; it is available immediately, just like every other door.
 - Gentle snow, glowing tree lights, sparkles, keyboard access, a modal card and reduced-motion support.
 - Progress and the independent sound preference stored in the browser; no account, server, tracking or external runtime dependencies.
@@ -63,7 +64,7 @@ Push this folder to a GitHub repository. In **Settings → Pages**, choose the b
 
 ## Progress and sound preferences
 
-Visited door numbers are kept in `localStorage` under `magical-advent-opened-v1`; sound mute preference has its own `magical-advent-muted-v1` key. Neither key uses the date or expires automatically. “Reset my stars” asks for confirmation and only clears visited-door progress. All doors remain accessible before and after a reset.
+Visited door numbers are kept in `localStorage` under `magical-advent-opened-v1`; the shuffled door arrangement uses `magical-advent-door-order-v1`, and sound mute preference has its own `magical-advent-muted-v1` key. These settings are independent, use no date checks, and do not expire automatically. “Reset my stars” asks for confirmation and only clears visited-door progress. All doors remain accessible before and after a reset.
 
 ## Tests
 
