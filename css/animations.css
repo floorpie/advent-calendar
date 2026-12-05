@@ -2,8 +2,8 @@
 
 .snowflake {
   position: absolute; top: -8%; left: var(--left); width: var(--size); height: var(--size);
-  border-radius: 50%; background: var(--cp-surface); opacity: var(--opacity);
-  box-shadow: 0 0 5px var(--cp-surface); animation: snowfall var(--duration) linear var(--delay) infinite;
+  border-radius: 50%; background: var(--cp-calendar-snow, var(--cp-surface)); opacity: var(--opacity);
+  box-shadow: 0 0 5px var(--cp-calendar-snow, var(--cp-surface)); animation: snowfall var(--duration) linear var(--delay) infinite;
 }
 .spark {
   position: absolute; left: var(--left); top: var(--top); color: var(--cp-warning);

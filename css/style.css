@@ -25,6 +25,7 @@
   --cp-panel-strong: rgba(255, 255, 255, 0.96);
   --cp-sheen: rgba(255, 255, 255, 0.55);
   --cp-highlight: rgba(177, 31, 75, 0.12);
+  --cp-calendar-snow: var(--cp-surface);
 }
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -51,6 +52,14 @@ html[data-theme="dark"] {
   --cp-panel-strong: rgba(41, 41, 41, 0.96);
   --cp-sheen: rgba(255, 255, 255, 0.04);
   --cp-highlight: rgba(253, 142, 161, 0.12);
+  --cp-calendar-paper: color-mix(in srgb, var(--cp-text) 90%, var(--cp-warning) 10%);
+  --cp-calendar-paper-soft: color-mix(in srgb, var(--cp-text) 95%, var(--cp-warning) 5%);
+  --cp-calendar-surface: color-mix(in srgb, var(--cp-text) 98%, var(--cp-warning) 2%);
+  --cp-calendar-ink: var(--cp-accent-fg);
+  --cp-calendar-muted-ink: color-mix(in srgb, var(--cp-accent-fg) 68%, var(--cp-text) 32%);
+  --cp-calendar-red: color-mix(in srgb, var(--cp-accent) 42%, var(--cp-accent-fg) 58%);
+  --cp-calendar-green: color-mix(in srgb, var(--cp-success) 45%, var(--cp-accent-fg) 55%);
+  --cp-calendar-snow: color-mix(in srgb, var(--cp-text) 94%, var(--cp-warning) 6%);
 }
 
 * { box-sizing: border-box; }
@@ -61,6 +70,28 @@ body {
   background: var(--cp-bg);
   color: var(--cp-text);
   font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[data-theme="dark"] body {
+  background: var(--cp-calendar-paper);
+  color: var(--cp-calendar-ink);
+}
+html[data-theme="dark"] .advent-app,
+html[data-theme="dark"] .surprise-dialog {
+  --cp-bg: var(--cp-calendar-paper);
+  --cp-bg-elevated: var(--cp-calendar-surface);
+  --cp-surface: var(--cp-calendar-surface);
+  --cp-surface-soft: var(--cp-calendar-paper-soft);
+  --cp-border: color-mix(in srgb, var(--cp-calendar-ink) 18%, var(--cp-calendar-paper));
+  --cp-border-strong: color-mix(in srgb, var(--cp-calendar-ink) 32%, var(--cp-calendar-paper));
+  --cp-text: var(--cp-calendar-ink);
+  --cp-text-muted: var(--cp-calendar-muted-ink);
+  --cp-text-soft: var(--cp-calendar-muted-ink);
+  --cp-accent: var(--cp-calendar-red);
+  --cp-accent-hover: color-mix(in srgb, var(--cp-calendar-red) 82%, var(--cp-calendar-ink));
+  --cp-accent-fg: var(--cp-calendar-ink);
+  --cp-success: var(--cp-calendar-green);
+  --cp-panel: var(--cp-calendar-paper-soft);
+  --cp-panel-strong: var(--cp-calendar-surface);
 }
 button { font: inherit; }
 button:focus-visible, dialog:focus-visible { outline: 3px solid var(--cp-warning); outline-offset: 4px; }
@@ -148,8 +179,8 @@ h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.06; }
 }
 .advent-door.is-opened { border-style: double; border-width: 3px; }
 .advent-door.is-opened::after {
-  content: "✦"; position: absolute; top: -9px; right: -7px; color: var(--cp-warning);
-  font-size: .85rem; text-shadow: 0 1px var(--cp-text);
+  content: "✦"; position: absolute; top: 2px; right: 3px; color: var(--cp-warning);
+  font-size: .65rem; line-height: 1; text-shadow: 0 1px var(--cp-text);
 }
 .advent-door.is-opening { animation: door-arrival .7s ease both; }
 .controls {
